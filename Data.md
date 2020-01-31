@@ -1,0 +1,12 @@
+For the seminar bot, we had to create sample data for employees and seminars and need to be able to store bookings. In addition, sufficient training data is needed to learn a workable NLU and dialogue model.
+
+## Firebase Database
+We use Google Firebase as database to store sample data about employees, seminars and bookings. Firebase is a NoSQL database that stores data in JSON format. Thereby it provides us with the flexibility to modify the data structure accordingly in the course of the development if more data fields were needed. A data volume of up to 1GB is free of charge which was sufficient for our use case.
+
+We created 11 sample employees with first and last name, email address, employee id and work location. Five sample seminars are offered in the categories Rhetoric, Data Science, Programming, Excel and Management. Each seminar contains information about the title, duration, lecturer, user-level, prerequisites and capacity. In addition, a short description text, URL link with more details and the seminar locations and dates are stored for each seminar. Lastly, each seminar has multiple description tags which help to identify the correct course even if the user mentions synonyms or content-related specifications. Bookings are stored using employee ids as key along with information about the seminar id, seminar name, location and date for each booking.
+
+## Training Data
+Since there are two models to be trained we need two kinds of training data:
+The training set for the NLU model consists of annotated messages that represent possible user inputs and that are labeled with intents and entities contained in them. In order to provide sufficient training data for each intent with all possible entities, we created and labeled around 4000 sample user messages using tools like tracy or Rasa NLU trainer.
+
+The training set for the dialogue model is made up of stories that represent example conversations between users and the bot. Those stories come in form of Markdown files in which the conversation flow is captured by the user intents and entities as well as the bot’s actions in response to them. The system can also fill or clear so-called slots which represent the bot’s memory and provide conversational context. The state and values of slots are important for the bot to predict future actions. To train our bot, we drafted around 400 stories to cover different combinations of conversational turns and varying story lengths. This was either done manually or by means of interactive learning.
